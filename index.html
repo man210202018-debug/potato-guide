@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>دليل البطاطس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--blue:#2563eb;--blue2:#1d4ed8;--ink:#17324f;--muted:#5b7186;--yellow:#fff6bf;--yellow-b:#f2d24b;--card:rgba(255,255,255,.82);--line:rgba(37,99,235,.14)}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Cairo,system-ui,Tahoma,sans-serif;color:var(--ink);min-height:100vh;
+background:linear-gradient(150deg,#bfe3ff 0%,#d9d4ff 48%,#c8f4df 100%);background-attachment:fixed;
+padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select{font:inherit}
+button{cursor:pointer;min-height:40px}
+.wrap{max-width:1120px;margin:0 auto;padding:18px 14px 48px}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.75);border-radius:22px;box-shadow:0 10px 30px rgba(31,78,140,.12);backdrop-filter:blur(8px)}
+.hero{text-align:center;padding:34px 18px 26px;margin-top:10px}
+.hero .welcome{font-size:19px;font-weight:700;color:var(--blue2)}
+.hero h1{margin:4px 0;font-size:clamp(38px,8vw,62px);font-weight:900;line-height:1.15;color:#123a63}
+.hero .by{font-size:18px;font-weight:800;color:#2f6b4f}
+.hero p{margin:10px auto 0;max-width:620px;color:var(--muted);font-weight:600}
+h2.sec{font-size:26px;font-weight:900;margin:26px 4px 14px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.menu button{text-align:right;border:0;padding:20px 18px;border-radius:22px;background:var(--card);box-shadow:0 10px 26px rgba(31,78,140,.12);color:var(--ink);transition:transform .15s,box-shadow .15s}
+.menu button:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(31,78,140,.18)}
+.menu .ic{font-size:30px;display:block;margin-bottom:8px}
+.menu b{font-size:19px;display:block}
+.menu span{color:var(--muted);font-weight:600;font-size:14px}
+.view{display:none}
+.view.on{display:block}
+.back{border:0;background:rgba(255,255,255,.85);color:var(--blue2);font-weight:900;border-radius:999px;padding:8px 18px;box-shadow:0 6px 18px rgba(31,78,140,.14);margin:6px 0 14px}
+.page-title{font-size:clamp(26px,5vw,38px);font-weight:900;margin:0 2px 4px}
+.page-sub{color:var(--muted);font-weight:700;margin:0 2px 16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tabs button{border:1.5px solid rgba(37,99,235,.35);background:rgba(255,255,255,.75);color:var(--blue2);font-weight:800;border-radius:999px;padding:7px 18px}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 8px 18px rgba(37,99,235,.35)}
+.note{padding:13px 16px;border-radius:16px;background:rgba(255,246,191,.75);border:1px solid var(--yellow-b);font-weight:700;margin:12px 0}
+.warn{padding:13px 16px;border-radius:16px;background:rgba(255,226,226,.8);border:1px solid #f3a6a6;font-weight:700;margin:12px 0}
+.info{padding:13px 16px;border-radius:16px;background:rgba(219,234,254,.8);border:1px solid #a9c8f5;font-weight:700;margin:12px 0}
+.result{padding:20px;margin:14px 0;text-align:center}
+.result .big{font-size:clamp(40px,9vw,64px);font-weight:900;color:var(--blue2);line-height:1.1;direction:ltr}
+.result .lbl{font-weight:900;font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:16px}
+.stat{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:16px;padding:10px}
+.stat b{display:block;font-size:21px;direction:ltr}
+.stat span{color:var(--muted);font-weight:700;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.sample{padding:16px}
+.sample h3,.item h3{margin:0 0 12px;font-size:18px;font-weight:900}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label.f{display:block;font-weight:800;font-size:13.5px;color:#33536e}
+label.f input,label.f select{width:100%;margin-top:4px;padding:9px 10px;border-radius:12px;border:1.5px solid var(--yellow-b);background:var(--yellow);color:var(--ink);font-weight:800;text-align:center;direction:ltr;min-height:42px}
+label.f input[type=text]{direction:rtl;text-align:right}
+.outs{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:7px 12px}
+.out{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:14px;color:#33536e}
+.out b{color:var(--blue2);direction:ltr;white-space:nowrap}
+.add{width:100%;margin:16px 0;border:2px dashed var(--blue);background:rgba(255,255,255,.6);color:var(--blue2);font-weight:900;border-radius:18px;padding:13px;font-size:17px}
+.search{width:100%;padding:13px 16px;border-radius:999px;border:1.5px solid rgba(37,99,235,.35);background:rgba(255,255,255,.92);font-weight:700;margin:8px 0 4px}
+.item{padding:16px}
+.item .row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed rgba(23,50,79,.08);font-weight:700;font-size:14.5px}
+.item .row span{color:var(--muted);flex-shrink:0}
+.item .row b{text-align:left}
+.badge{display:inline-block;border-radius:999px;padding:2px 12px;font-weight:900;font-size:13px;color:#fff;white-space:nowrap}
+.b-ok{background:#16a34a}.b-exp{background:#dc2626}.b-soon{background:#f97316}
+.tag{display:inline-block;background:#e0ecff;color:var(--blue2);border-radius:999px;padding:1px 11px;font-weight:800;font-size:13px}
+.phi{display:inline-block;background:#dcfce7;color:#166534;border-radius:999px;padding:1px 11px;font-weight:900;font-size:13px}
+.empty{text-align:center;padding:34px;font-weight:900;color:var(--muted);font-size:18px}
+table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden}
+.tblwrap{padding:8px;overflow-x:auto}
+th,td{padding:9px 8px;text-align:center;font-weight:800;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--blue2)}
+td input{width:84px;padding:7px;border-radius:10px;border:1.5px solid var(--yellow-b);background:var(--yellow);font-weight:800;text-align:center;direction:ltr;min-height:38px}
+.units{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:12px}
+.units label{font-size:12.5px}
+.units input{padding:7px 4px}
+a{color:var(--blue2);font-weight:800}
+ul.tight{margin:6px 0;padding-inline-start:20px;font-weight:700;line-height:1.9}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.fields{grid-template-columns:1fr 1fr}.menu{grid-template-columns:1fr 1fr}.menu button{padding:16px 13px}.menu b{font-size:16.5px}th,td{padding:8px 5px;font-size:13.5px}td input{width:68px}}
+@media print{body{background:#fff}.back,.tabs,.add,.search{display:none}.card{box-shadow:none;border:1px solid #ccc}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- الرئيسية -->
+<section class="view on" id="v-home">
+  <div class="card hero">
+    <div class="welcome">مرحبًا بك</div>
+    <h1>دليل البطاطس</h1>
+    <div class="by">إعداد م/ حسين علي</div>
+    <p>تقييم الإنبات، حساب المساحة، التسميد، والمبيدات والرش — كلها في صفحة واحدة تفتح من المتصفح عادي.</p>
+  </div>
+  <h2 class="sec">الأقسام</h2>
+  <div class="menu">
+    <button onclick="go('germ-com')"><span class="ic">🌱</span><b>تقييم الإنبات التجاري</b><span>مبدئي ونهائي — نسبة الإنبات من العينات</span></button>
+    <button onclick="go('germ-seed')"><span class="ic">🥔</span><b>تقييم الإنبات التقاوي</b><span>مبدئي ونهائي — نسبة إنبات التقاوي</span></button>
+    <button onclick="go('area')"><span class="ic">📐</span><b>حساب المساحة</b><span>من مصطبة إلى مصطبة بالأفدنة والمتر</span></button>
+    <button onclick="go('fert')"><span class="ic">🧪</span><b>التسميد</b><span>تجاري وتقاوي ومغذيات ومخزن المغذيات</span></button>
+    <button onclick="go('pest')"><span class="ic">🛡️</span><b>مبيدات و رش</b><span>مخزن المزرعة ومرجع الحشائش والفطري والحشري</span></button>
+  </div>
+</section>
+
+<!-- إنبات تجاري -->
+<section class="view" id="v-germ-com">
+  <button class="back" onclick="go('home')">› الرئيسية</button>
+  <h2 class="page-title">تقييم الإنبات التجاري</h2>
+  <p class="page-sub">مواصفة النبات/م = متوسط المواصفة ÷ 3، والسليم المعتمد لا يتجاوز سقف المواصفة.</p>
+  <div class="tabs" id="tabs-com"></div>
+  <div class="card result" id="res-com"></div>
+  <div class="note">الخانات الصفراء مدخلات — عدّل أي رقم والنتيجة بتتحسب على طول.</div>
+  <div class="grid" id="samples-com"></div>
+  <button class="add" onclick="addSample('com')">+ إضافة عينة</button>
+</section>
+
+<!-- إنبات تقاوي -->
+<section class="view" id="v-germ-seed">
+  <button class="back" onclick="go('home')">› الرئيسية</button>
+  <h2 class="page-title">تقييم الإنبات التقاوي</h2>
+  <p class="page-sub">أمتار العينة = عدد العينات × 3 متر.</p>
+  <div class="tabs" id="tabs-seed"></div>
+  <div class="card result" id="res-seed"></div>
+  <div class="note">الخانات الصفراء مدخلات — عدّل أي رقم والنتيجة بتتحسب على طول.</div>
+  <div class="grid" id="samples-seed"></div>
+  <button class="add" onclick="addSample('seed')">+ إضافة عينة</button>
+</section>
+
+<!-- حساب المساحة -->
+<section class="view" id="v-area">
+  <button class="back" onclick="go('home')">› الرئيسية</button>
+  <h2 class="page-title">حساب المساحة</h2>
+  <p class="page-sub">حدّد نطاق المصاطب، والمساحة بتتحسب من جدول الأبراج.</p>
+  <div class="card" style="padding:18px">
+    <div class="fields" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+      <label class="f">من مصطبة<input type="number" id="a-from" value="1" min="1" oninput="calcArea()"></label>
+      <label class="f">إلى مصطبة<input type="number" id="a-to" value="100" min="1" oninput="calcArea()"></label>
+      <label class="f">الفدان (م²)<input type="number" id="a-fed" value="4200" min="1" oninput="calcArea()"></label>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="a-count">—</b><span>عدد المصاطب</span></div>
+      <div class="stat"><b id="a-feddans">—</b><span>المساحة (فدان)</span></div>
+      <div class="stat"><b id="a-m2">—</b><span>المساحة (م²)</span></div>
+    </div>
+  </div>
+  <div class="card tblwrap" style="margin-top:14px">
+    <table>
+      <thead><tr><th>البرج</th><th>عدد مصاطب</th><th>مساحة (فدان)</th><th>مساحة مصطبة (فدان)</th><th>داخل النطاق (مصطبة)</th><th>فدان داخل النطاق</th></tr></thead>
+      <tbody id="a-body"></tbody>
+    </table>
+  </div>
+  <div class="note">ملاحظة: ترقيم المصاطب تراكمي عبر الأبراج، و«داخل النطاق» هو جزء كل برج الواقع بين «من» و«إلى»، ومساحة المصطبة = فدان البرج ÷ عدد مصاطبه. الخانات الصفراء قابلة للتعديل.</div>
+</section>
+
+<!-- التسميد -->
+<section class="view" id="v-fert">
+  <button class="back" onclick="go('home')">› الرئيسية</button>
+  <h2 class="page-title">التسميد</h2>
+  <p class="page-sub">المعدلات المشهورة الاسترشادية للفدان — شرق العوينات، ري محوري.</p>
+  <div class="tabs" id="tabs-fert"></div>
+  <div id="fert-body"></div>
+</section>
+
+<!-- مبيدات -->
+<section class="view" id="v-pest">
+  <button class="back" onclick="go('home')">› الرئيسية</button>
+  <h2 class="page-title">مبيدات و رش</h2>
+  <p class="page-sub">مخزن المزرعة ومرجع المواد الفعالة وفترات الأمان PHI.</p>
+  <input class="search" id="pest-search" type="search" placeholder="ابحث بالاسم أو المادة الفعالة…" oninput="renderPest()">
+  <div class="tabs" id="tabs-pest"></div>
+  <div class="tabs" id="tabs-store-filter" style="margin-top:0"></div>
+  <div id="pest-body"></div>
+</section>
+
+</div>
+<script>
+function go(v){document.querySelectorAll('.view').forEach(function(s){s.classList.remove('on')});document.getElementById('v-'+v).classList.add('on');window.scrollTo(0,0)}
+function num(v){var n=parseFloat(v);return isNaN(n)?0:n}
+function fmt(n,d){if(n===null||n===undefined||isNaN(n))return '—';return Number(n).toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d===undefined?2:d})}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+
+/* ===== تقييم الإنبات ===== */
+var germ={
+ com:{mode:'initial',coef:{initial:0.75,final:0.90},
+  initial:[[4,21,12,0,70,78],[5,32,15,3,137,150],[3,21,9,3,64,69],[4,21,12,9,84,99],[2,21,6,3,47,51],[2,21,6,0,42,44],[2,32,6,1,64,72],[2,17,6,3,31,34],[3,29,9,2,91,98],[2,29,6,0,48,52],[2,21,6,2,52,56],[2,21,6,2,53,57],null,null,null],
+  final:[[2,18,6,1,31,33],[2,15,6,0,23,23],[3,18,9,2,55,57],[3,21,9,3,67,71],[2,18,6,3,47,51],[2,15,6,1,32,33],[5,15,15,3,70,73],null,[3,20,9,2,61,63],[6,20,18,6,124,130],null,null,null,null,null]},
+ seed:{mode:'initial',coef:{initial:0.75,final:0.90},
+  initial:[[5,136,123,6],[2,44,39,2],[5,75,68,3],null,null,null,null,null,null,null],
+  final:[[4,103,95,3],[5,84,79,3],[5,137,119,10],[4,74,58,13],[2,33,31,0],null,null,null,null,null]}
+};
+var comFields=['عدد العينات','متوسط المواصفة','أمتار العينة','الجزئي','السليم','الإجمالي'];
+var seedFields=['عدد العينات','العدد الإجمالي','السليم','الجزئي'];
+
+function germTabs(kind){
+ var g=germ[kind],h='';
+ [['initial','مبدئي (معامل جزئي 0.75)'],['final','نهائي (معامل جزئي 0.90)']].forEach(function(t){
+  h+='<button class="'+(g.mode===t[0]?'on':'')+'" onclick="setGermMode(\''+kind+'\',\''+t[0]+'\')">'+t[1]+'</button>'});
+ document.getElementById('tabs-'+kind).innerHTML=h;
+}
+function setGermMode(kind,m){germ[kind].mode=m;renderGerm(kind)}
+function addSample(kind){germ[kind][germ[kind].mode].push(null);renderGerm(kind)}
+
+function renderGerm(kind){
+ germTabs(kind);
+ var g=germ[kind],rows=g[g.mode],fields=kind==='com'?comFields:seedFields,h='';
+ rows.forEach(function(r,i){
+  h+='<div class="card sample"><h3>عينة '+(i+1)+'</h3><div class="fields">';
+  fields.forEach(function(f,j){
+   var v=r&&r[j]!==undefined?r[j]:'';
+   h+='<label class="f">'+f+'<input type="number" inputmode="decimal" value="'+v+'" oninput="germInput(\''+kind+'\','+i+','+j+',this.value)"></label>'});
+  h+='</div><div class="outs" id="outs-'+kind+'-'+i+'"></div></div>'});
+ document.getElementById('samples-'+kind).innerHTML=h;
+ calcGerm(kind);
+}
+function germInput(kind,i,j,v){
+ var g=germ[kind];
+ if(!g[g.mode][i])g[g.mode][i]=[];
+ g[g.mode][i][j]=v===''?null:parseFloat(v);
+ calcGerm(kind);
+}
+function outRow(l,v){return '<div class="out"><span>'+l+'</span><b>'+v+'</b></div>'}
+
+function calcGerm(kind){
+ var g=germ[kind],coef=g.coef[g.mode],rows=g[g.mode];
+ if(kind==='com'){
+  var sPart=0,sHealthy=0,sTotal=0,sPartA=0,sHealthyA=0,filled=0,sumSpec=0,sumActual=0,sumPlanted=0,sumPct=0;
+  rows.forEach(function(r,i){
+   var el=document.getElementById('outs-com-'+i);if(!el)return;
+   if(!r||!(r[1]>0)||!(r[2]>0)){el.innerHTML=outRow('نسبة الإنبات','—');return}
+   var avg=r[1],m=r[2],part=num(r[3]),healthy=num(r[4]),total=num(r[5]);
+   var spec=avg/3,cap=spec*m;
+   var healthyA=Math.min(healthy,cap);
+   var partA=healthy>=cap?0:part;
+   var actual=Math.min(spec,(healthyA+partA*coef)/m);
+   var planted=total/m;
+   var pct=spec>0?Math.min(100,actual/spec*100):0;
+   el.innerHTML=outRow('جزئي معتمد',fmt(partA))+outRow('سليم معتمد',fmt(healthyA))
+     +outRow('مواصفة نبات/م',fmt(spec))+outRow('فعلي الإنبات/م',fmt(actual))
+     +outRow('الفعلي المنزرع/م',fmt(planted))+outRow('نسبة الإنبات %',fmt(pct)+'%');
+   filled++;sPart+=part;sHealthy+=healthy;sTotal+=total;sPartA+=partA;sHealthyA+=healthyA;
+   sumSpec+=spec;sumActual+=actual;sumPlanted+=planted;sumPct+=pct;
+  });
+  var avgPct=filled?sumPct/filled:null;
+  document.getElementById('res-com').innerHTML=
+   '<div class="lbl">نسبة الإنبات الإجمالية ('+(g.mode==='initial'?'مبدئي':'نهائي')+')</div>'
+   +'<div class="big">'+(avgPct===null?'—':fmt(avgPct)+'%')+'</div>'
+   +'<div class="stats">'
+   +stat(fmt(sPart),'مجموع الجزئي')+stat(fmt(sHealthy),'مجموع السليم')+stat(fmt(sTotal),'مجموع الإجمالي')
+   +stat(fmt(sPartA),'مجموع جزئي معتمد')+stat(fmt(sHealthyA),'مجموع سليم معتمد')
+   +stat(filled?fmt(sumSpec/filled):'—','متوسط مواصفة نبات/م')
+   +stat(filled?fmt(sumActual/filled):'—','متوسط فعلي الإنبات/م')
+   +stat(filled?fmt(sumPlanted/filled):'—','متوسط الفعلي المنزرع/م')
+   +stat(filled,'عينات مملوءة')+'</div>';
+ }else{
+  var sCount=0,sTotal=0,sHealthy=0,sPart=0,filled=0;
+  rows.forEach(function(r,i){
+   var el=document.getElementById('outs-seed-'+i);if(!el)return;
+   if(!r||!(r[0]>0)||!(r[1]>0)){el.innerHTML=outRow('نسبة الإنبات','—');return}
+   var count=r[0],total=r[1],healthy=num(r[2]),part=num(r[3]);
+   var m=count*3,spec=total/m,actual=(healthy+part*coef)/m,pct=spec>0?Math.min(100,actual/spec*100):0;
+   el.innerHTML=outRow('أمتار العينة',fmt(m))+outRow('مواصفة نبات/م',fmt(spec))
+     +outRow('فعلي الإنبات/م',fmt(actual))+outRow('نسبة الإنبات %',fmt(pct)+'%');
+   filled++;sCount+=count;sTotal+=total;sHealthy+=healthy;sPart+=part;
+  });
+  var mAll=sCount*3,specAll=mAll?sTotal/mAll:null,actAll=mAll?(sHealthy+sPart*coef)/mAll:null;
+  var pctAll=specAll?Math.min(100,actAll/specAll*100):null;
+  document.getElementById('res-seed').innerHTML=
+   '<div class="lbl">نسبة الإنبات الإجمالية ('+(g.mode==='initial'?'مبدئي':'نهائي')+')</div>'
+   +'<div class="big">'+(pctAll===null?'—':fmt(pctAll)+'%')+'</div>'
+   +'<div class="stats">'
+   +stat(fmt(sCount),'مجموع عدد العينات')+stat(fmt(mAll),'إجمالي الأمتار')
+   +stat(fmt(sTotal),'مجموع العدد الإجمالي')+stat(fmt(sHealthy),'مجموع السليم')+stat(fmt(sPart),'مجموع الجزئي')
+   +stat(specAll===null?'—':fmt(specAll),'مواصفة نبات/م')
+   +stat(actAll===null?'—':fmt(actAll),'فعلي الإنبات/م')
+   +stat(filled,'عينات مملوءة')+'</div>';
+ }
+}
+function stat(v,l){return '<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>'}
+
+/* ===== حساب المساحة ===== */
+var towers=[['برج 1',33.7,11.77],['برج 2',33.7,11.5],['برج 3',30.5,9.96],['برج 4',30.5,9.27],['برج 5',30.5,8.28],['برج 6',30.5,6.85],['برج 7',30.5,4.56],['برج 8',0,0],['برج 9',0,0],['برج 10',0,0],['الطايرة',7.5,0.45]];
+function renderArea(){
+ var h='';
+ towers.forEach(function(t,i){
+  h+='<tr><td>'+t[0]+'</td>'
+   +'<td><input type="number" step="any" value="'+t[1]+'" oninput="towers['+i+'][1]=num(this.value);calcArea()"></td>'
+   +'<td><input type="number" step="any" value="'+t[2]+'" oninput="towers['+i+'][2]=num(this.value);calcArea()"></td>'
+   +'<td id="a-bed-'+i+'">—</td><td id="a-in-'+i+'">—</td><td id="a-fed-in-'+i+'">—</td></tr>'});
+ document.getElementById('a-body').innerHTML=h;calcArea();
+}
+function calcArea(){
+ var from=num(document.getElementById('a-from').value),to=num(document.getElementById('a-to').value),fedM=num(document.getElementById('a-fed').value)||4200;
+ var lo=from-1,hi=to,cum=0,totalFed=0;
+ towers.forEach(function(t,i){
+  var beds=t[1],fed=t[2],bedArea=beds>0?fed/beds:0;
+  var inside=Math.max(0,Math.min(cum+beds,hi)-Math.max(cum,lo));
+  var fedIn=inside*bedArea;totalFed+=fedIn;cum+=beds;
+  var e1=document.getElementById('a-bed-'+i),e2=document.getElementById('a-in-'+i),e3=document.getElementById('a-fed-in-'+i);
+  if(e1)e1.textContent=beds>0?fmt(bedArea,4):'—';
+  if(e2)e2.textContent=fmt(inside,1);
+  if(e3)e3.textContent=fmt(fedIn);
+ });
+ document.getElementById('a-count').textContent=fmt(Math.max(0,hi-lo),0);
+ document.getElementById('a-feddans').textContent=fmt(totalFed);
+ document.getElementById('a-m2').textContent=fmt(totalFed*fedM,0);
+}
+
+/* ===== الحالة والانتهاء ===== */
+function parseExpiry(s){var p=s.split('-');return new Date(+p[2],+p[1]-1,+p[0])}
+function statusBadge(expiry){
+ var today=new Date();today.setHours(0,0,0,0);
+ var days=Math.round((parseExpiry(expiry)-today)/86400000);
+ if(days<0)return '<span class="badge b-exp">منتهي</span>';
+ if(days<=90)return '<span class="badge b-soon">ينتهي قريبًا</span>';
+ return '<span class="badge b-ok">ساري</span>';
+}
+function daysLeft(expiry){
+ var today=new Date();today.setHours(0,0,0,0);
+ var days=Math.round((parseExpiry(expiry)-today)/86400000);
+ return days<0?('منتهي من '+Math.abs(days)+' يوم'):('باقي '+days+' يوم');
+}
+
+/* ===== التسميد ===== */
+var fertTab='com';
+var fertCards={
+ com:[
+  ['سوبر فوسفات ثلاثي 46%','تجهيز / خدمة قبل الزراعة','بدارة قبل الزراعة','150 كجم/فدان','تأسيس جذور وتكوين درنات','البديل: سوبر أحادي 15.5% بمعدل 450 كجم/فدان.',[0,69,0,0,0]],
+  ['سلفات بوتاسيوم محبب 50%','تجهيز / خدمة قبل الزراعة','بدارة قبل الزراعة','150 كجم/فدان','أساس للتحجيم وجودة الدرنة','جزء تأسيسي، والباقي في السمادة أثناء التحجيم.',[0,0,75,0,0]],
+  ['سلفات نشادر 20.6%','قبل الترديم مباشرة (بعد الإنبات)','بدارة قبل الترديم','100 كجم/فدان','دفع النمو الخضري بعد الإنبات','تُدفن مع الترديم حتى لا تُفقد.',[20.6,0,0,0,0]],
+  ['نترات نشادر 33.5%','الأسبوع 3 إلى 11','في السمادة مع الري','إجمالي 300 كجم/فدان','نمو خضري وتزهير وبناء عرش','على دفعات أسبوعية. قلّل/أوقف النيتروجين المتأخر حتى لا يتأخر النضج وتنخفض المادة الجافة.',[100.5,0,0,0,0]],
+  ['ماب MAP 12-61-0','الأسبوع 4 إلى 7','في السمادة مع الري','25 كجم/فدان','فوسفور ذواب لتكوين الدرنات في وقت واحد','لا يُخلط مع نترات الكالسيوم في نفس التنك/الوقت.',[3,15.25,0,0,0]],
+  ['سلفات ماغنسيوم','الأسبوع 4 إلى 11','في السمادة مع الري','50 كجم/فدان','تمثيل ضوئي ومنع اصفرار بين العروق','مهم مع ارتفاع البوتاسيوم حتى لا يحدث تضاد امتصاص.',[0,0,0,0,8]],
+  ['سلفات بوتاسيوم ذواب 50%','الأسبوع 5 إلى 11 (تقريبًا 50-90 يوم)','في السمادة مع الري','150 كجم/فدان','تحجيم وصب الدرنات والمادة الجافة','على دفعات؛ التركيز الأساسي للتجاري: حجم + مادة جافة للتصدير/التصنيع.',[0,0,75,0,0]],
+  ['نترات كالسيوم','الأسبوع 6 إلى 11','في السمادة مع الري — منفردة','100 كجم/فدان','صلابة جدار الخلية وقشرة الدرنة وتقليل العيوب الداخلية','منفردة: لا تُخلط مع الفوسفات/السلفات في نفس التنك/الوقت.',[15.5,0,0,18,0]],
+  ['كمبوست / كبريت أو جبس / عناصر صغرى وبورون','حسب التحليل والأعراض','بدارة قبل الزراعة أو رش ورقي','بدون معدل ثابت','تحسين تربة ومنع نقص عناصر','حسب تحليل التربة والمية والأعراض؛ البورون حساس للزيادة.',[0,0,0,0,0]]
+ ],
+ seed:[
+  ['سوبر فوسفات ثلاثي 46%','تجهيز / خدمة قبل الزراعة','بدارة قبل الزراعة','150 كجم/فدان','تأسيس جذور وتكوين درنات','البديل: سوبر أحادي 15.5% بمعدل 450 كجم/فدان. نفس أساس التجاري.',[0,69,0,0,0]],
+  ['سلفات بوتاسيوم محبب 50%','تجهيز / خدمة قبل الزراعة','بدارة قبل الزراعة','150 كجم/فدان','جودة وصلابة وصحة درنات','نفس أساس التجاري؛ الهدف حجم متوسط منتظم لا أقصى تحجيم.',[0,0,75,0,0]],
+  ['سلفات نشادر 20.6%','قبل الترديم مباشرة (بعد الإنبات)','بدارة قبل الترديم','100 كجم/فدان','دفع النمو الخضري بعد الإنبات','تُدفن مع الترديم حتى لا تُفقد.',[20.6,0,0,0,0]],
+  ['نترات نشادر 33.5%','الأسبوع 3 إلى 10 تقريبًا','في السمادة مع الري','إجمالي 225-250 كجم/فدان','نمو خضري وبناء عرش بدون تحجيم زائد','أقل من التجاري وإيقاف النيتروجين أبكر، حتى لا يتأخر النضج ولا تتضخم درنات على حساب العدد.',[79.6,0,0,0,0]],
+  ['ماب MAP 12-61-0','الأسبوع 4 إلى 7','في السمادة مع الري','25 كجم/فدان','فوسفور ذواب لتكوين عدد درنات في وقت واحد','كما في التجاري. لا يُخلط مع نترات الكالسيوم.',[3,15.25,0,0,0]],
+  ['سلفات ماغنسيوم','الأسبوع 4 إلى 11','في السمادة مع الري','50 كجم/فدان','تمثيل ضوئي وصحة نبات','كما في التجاري؛ عرش سليم يغذي عدد درنات أكبر.',[0,0,0,0,8]],
+  ['سلفات بوتاسيوم ذواب 50%','الأسبوع 5 إلى 11 (تقريبًا 50-90 يوم)','في السمادة مع الري','100 كجم/فدان','تحجيم معتدل وحجم متوسط متجانس','أقل من التجاري (150 كجم)؛ الهدف مقاس تقاوي مرغوب ومتجانس وليس أكبر حجم.',[0,0,50,0,0]],
+  ['نترات كالسيوم','الأسبوع 6 إلى 11','في السمادة مع الري — منفردة','100 كجم/فدان','صلابة قشرة الدرنة وقدرة على التخزين','كما في التجاري. منفردة: لا تُخلط مع الفوسفات/السلفات.',[15.5,0,0,18,0]],
+  ['كمبوست / كبريت أو جبس / عناصر صغرى وبورون','حسب التحليل والأعراض','بدارة قبل الزراعة أو رش ورقي','بدون معدل ثابت','تحسين تربة ومنع نقص عناصر','تجنب مصادر عضوية غير معقمة قد تحمل أمراضًا للتقاوي؛ البورون حساس للزيادة.',[0,0,0,0,0]]
+ ]
+};
+var foliar=[
+ ['كالسيوم مخلبي / نترات الكالسيوم (Calcium)','صلابة القشرة وجودة الدرنة، والمساعدة في تقليل القلب الأجوف والبقع الداخلية المرتبطة بنقص الكالسيوم','من تكوين الدرنات وخلال التحجيم على دفعات','الكالسيوم ضعيف الحركة داخل النبات، فالرش الورقي وحده لا يعوض إمداد الجذور والدرنات من التربة/السمادة. لا يخلط مع الفوسفات/الكبريتات المركزة.'],
+ ['بوتاسيوم رش: سترات/نترات البوتاسيوم (Potassium)','التحجيم والمادة الجافة وجودة التصنيع وتحمل الإجهاد','من تكوين الدرنات حتى التحجيم، ووقف النيتروجين المصاحب متأخرًا','مكمل فقط ولا يعوض تسميد البوتاسيوم الأساسي في السمادة. نترات البوتاسيوم فيها نيتروجين، فاحذر تأخير النضج في التقاوي/الصادر.'],
+ ['ماغنسيوم: سلفات/نترات الماغنسيوم (Magnesium)','التمثيل الضوئي وعلاج اصفرار ما بين عروق الأوراق القديمة عند نقص الماغنسيوم','عند ظهور النقص أو في مراحل النمو الخضري والتحجيم المبكر','أكد النقص بتحليل ورقة/تربة، لأن الاصفرار له أسباب أخرى. راجع الخلط مع الكالسيوم والفوسفات.'],
+ ['عناصر صغرى مخلبية: حديد/زنك/منجنيز (Fe / Zn / Mn)','علاج نقص الحديد والزنك والمنجنيز: اصفرار، صغر ورق، ضعف نمو حسب العنصر','عند تأكد النقص، غالبًا في النمو الخضري المبكر ويكرر حسب التحليل','لا ترش خلطة صغرى عشوائيًا طوال الموسم. الزيادة قد تسبب سمية أو تثبيط عنصر لآخر، خاصة في التربة الرملية.'],
+ ['بورون (Boron)','انقسام الخلايا ونمو القمم وتكوين الدرنات وجودتها عند وجود نقص مؤكد','مرة/مرات محدودة مبكرًا قبل/عند تكوين الدرنات فقط لو النقص مؤكد','تحذير شديد: الفرق بين النقص والسمية ضيق جدًا. لا يستخدم إلا بتحليل وجرعة ليبل دقيقة، والزيادة تحرق حواف الورق وتضر الدرنات.'],
+ ['أحماض أمينية / مستخلص طحالب (Amino acids / Seaweed)','مساعدة النبات على تحمل الإجهاد الحراري والبرد والصقيع الخفيف وضعف النمو المؤقت','قبل/بعد موجة إجهاد متوقعة أو بعد ضرر خفيف','منشط مساعد وليس بديلًا عن الري والتسميد وعلاج المرض. تجنب الخلط مع النحاس والزيوت والمبيدات القلوية إلا بليبل واضح.'],
+ ['سيليكون (Silicon)','صلابة الأنسجة وتحمل الإجهاد الحراري/الملحي والمساعدة في مقاومة بعض الأمراض سطحيًا','النمو الخضري وحتى التحجيم على دفعات حسب المنتج','أثره تدريجي ومساعد. بعض صوره قلوية، فراجع pH محلول الرش والخلط، ولا تخلطه مع الكالسيوم/المغذيات المركزة دون اختبار.']
+];
+var nutrientStore=[
+ ['ايجاردو كومبليكس','8/1/2025','5 سنوات','01-08-2026'],['ايجا','7/1/2024','5 سنوات','01-07-2028'],
+ ['ايفر جرو','8/1/2026','6 سنوات','01-08-2031'],['باسفوليار بى ام','8/1/2026','3 سنوات','01-05-2028'],
+ ['باسفوليار كيه','8/1/2026','4 سنوات','01-08-2029'],['جرين جارد','11/1/2025','5 سنوات','01-11-2029'],
+ ['جوليفير','7/1/2026','4 سنوات','01-07-2029'],['دال جى','10/8/2023','3 سنوات','08-10-2026'],
+ ['رابتور','7/1/2025','5 سنوات','01-07-2029'],['رافوس','8/1/2025','4 سنوات','01-08-2028'],
+ ['سلفات بوتاسيوم','6/1/2026','سنتان','01-06-2027'],['سلفات زنك','5/15/2026','5 سنوات','15-05-2030'],
+ ['سلفات ماغنسيوم','6/1/2026','سنتان','01-06-2027'],['سوبر كالسيوم','4/1/2026','4 سنوات','01-04-2029'],
+ ['كوفيك','11/1/2024','3 سنوات','01-11-2027'],['كوفاكتور','5/1/2026','5 سنوات','01-05-2030'],
+ ['ماب','6/1/2026','سنتان','01-06-2027'],['نترات كالسيوم','6/1/2026','سنتان','01-06-2027'],
+ ['هيوميك','3/1/2026','4 سنوات','01-03-2029'],['يوريا فوسفات','6/1/2026','سنتان','01-06-2027'],
+ ['بريجون','11/12/2022','3 سنوات','12-11-2025']
+];
+var unitNames=['N نيتروجين','P فوسفور','K بوتاسيوم','Ca كالسيوم','Mg ماغنسيوم'];
+
+function renderFert(){
+ var tabs=[['com','بطاطس تجاري'],['seed','بطاطس تقاوي'],['foliar','مغذيات رش (مرجع)'],['store','مغذيات المخزن']],h='';
+ tabs.forEach(function(t){h+='<button class="'+(fertTab===t[0]?'on':'')+'" onclick="fertTab=\''+t[0]+'\';renderFert()">'+t[1]+'</button>'});
+ document.getElementById('tabs-fert').innerHTML=h;
+ var body=document.getElementById('fert-body');
+ if(fertTab==='com'||fertTab==='seed'){
+  var kind=fertTab;
+  var head='<div class="card" style="padding:18px"><div class="fields" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">'
+   +['الصنف','رقم البيفوت','تاريخ الزراعة','المساحة (فدان)','الموسم','ملاحظات عامة'].map(function(l){
+     return '<label class="f">'+l+'<input type="text"></label>'}).join('')
+   +'</div><div class="stats" id="fert-totals"></div></div>'
+   +'<div class="warn">تنبيه: المعدلات دي استرشادية مشهورة لأرض رملية تحت بيفوت في شرق العوينات، وليست برنامج دالتكس الرسمي. تتعدل بتحليل التربة والمية والصنف والعروة، والتقسيم على دفعات في السمادة مهم لتقليل الفقد.'
+   +(kind==='seed'?' هدف التقاوي: عدد درنات وحجم متوسط متجانس وصحة، نيتروجين أقل وإيقاف أبكر.':' هدف التجاري: تحجيم ومادة جافة للتصدير/التصنيع.')+'</div>';
+  var cards=fertCards[kind].map(function(c,i){
+   var units=c[6].map(function(u,j){
+    return '<label class="f">'+unitNames[j]+'<input type="number" step="any" value="'+u+'" oninput="fertCards.'+kind+'['+i+'][6]['+j+']=num(this.value);fertTotals()"></label>'}).join('');
+   return '<div class="card item"><h3>'+c[0]+'</h3>'
+    +row('المرحلة / العمر',c[1])+row('طريقة الإضافة','<span class="tag">'+c[2]+'</span>')
+    +row('المعدل الاسترشادي',c[3])+row('الغرض منها',c[4])+row('ملاحظات',c[5])
+    +'<div class="units">'+units+'</div></div>'}).join('');
+  body.innerHTML=head+'<div class="grid" style="margin-top:14px">'+cards+'</div>'
+   +'<div class="card item" style="margin-top:14px"><h3>ملاحظات ومصادر</h3><ul class="tight">'
+   +'<li>المدى العام المصري للفدان: 120-150 وحدة N، و60-75 وحدة P2O5، و96-150 وحدة K2O حسب الهدف والتربة والصنف والعروة.</li>'
+   +'<li>أرض شرق العوينات رملية فقيرة وري محوري: التقسيم على دفعات صغيرة في السمادة مهم لتقليل فقد النيتروجين والبوتاسيوم بالغسيل.</li>'
+   +'<li>نترات الكالسيوم منفردة ولا تُخلط مع الفوسفات (ماب/حمض فوسفوريك) أو السلفات في نفس التنك/الوقت لتجنب الترسيب.</li>'
+   +'<li>راجع أي تعديل مع مهندس البرنامج في دالتكس، خصوصًا للصادر: فترة الأمان وحدود النترات والمادة الجافة للتصنيع.</li>'
+   +'<li><a href="https://www.elaard.com/print~49446" target="_blank" rel="noopener">توصيات ري وتسميد البطاطس — الأرض</a></li>'
+   +'<li><a href="https://www.elaard.com/133659" target="_blank" rel="noopener">برنامج تسميد البطاطس بالتنقيط — الأرض</a></li>'
+   +'<li><a href="https://almerja.com/more.php?idm=246939" target="_blank" rel="noopener">عمليات الخدمة الزراعية لمحصول البطاطس — المرجع</a></li>'
+   +'</ul></div>';
+  fertTotals();
+ }else if(fertTab==='foliar'){
+  body.innerHTML='<div class="info">رش ورقي مكمل للتسميد الأساسي، وليس بديلًا عنه — الجرعة من ليبل المنتج وتحليل التربة/الورقة.</div>'
+   +phiWarn()
+   +'<div class="grid">'+foliar.map(function(c){
+     return '<div class="card item"><h3>'+c[0]+'</h3>'+row('الغرض',c[1])+row('توقيت الرش',c[2])
+      +row('PHI','<span class="phi">لا يوجد PHI مبيدات</span>')+row('ملاحظات',c[3])+'</div>'}).join('')+'</div>';
+ }else{
+  body.innerHTML='<input class="search" id="nut-search" type="search" placeholder="ابحث باسم المنتج…" oninput="renderNutStore()">'
+   +'<div class="grid" id="nut-grid" style="margin-top:12px"></div>';
+  renderNutStore();
+ }
+}
+function fertTotals(){
+ var el=document.getElementById('fert-totals');if(!el)return;
+ var sums=[0,0,0,0,0];
+ fertCards[fertTab].forEach(function(c){c[6].forEach(function(u,j){sums[j]+=num(u)})});
+ el.innerHTML=sums.map(function(s,j){return stat(fmt(Math.round(s)),'إجمالي '+unitNames[j]+' وحدة/فدان')}).join('');
+}
+function renderNutStore(){
+ var q=(document.getElementById('nut-search').value||'').trim();
+ var list=nutrientStore.filter(function(p){return !q||p[0].indexOf(q)>-1});
+ document.getElementById('nut-grid').innerHTML=list.length?list.map(function(p){
+  return '<div class="card item"><h3>'+p[0]+' '+statusBadge(p[3])+'</h3>'
+   +row('تاريخ الإنتاج','<span dir="ltr">'+p[1]+'</span>')+row('المدة',p[2])
+   +row('تاريخ الانتهاء','<span dir="ltr">'+p[3]+'</span>')+row('الحالة',daysLeft(p[3]))+'</div>'}).join('')
+  :'<div class="card empty">مفيش نتائج</div>';
+}
+function row(l,v){return '<div class="row"><span>'+l+'</span><b>'+v+'</b></div>'}
+function phiWarn(){return '<div class="warn">تنبيه PHI: الأرقام دي مدى استرشادي شائع فقط، مش رقم نهائي ملزم. PHI النهائي من ملصق المنتج المسجل في مصر وقائمة دالتكس المعتمدة ومتطلبات بلد التصدير، ويؤخذ الأطول دائمًا.</div>'}
+
+/* ===== مبيدات ورش ===== */
+var pestTab='store',storeFilter='الكل';
+var pestStore=[
+ ['هيدرو اكسيد كالسيوم','هيدروكسيد كالسيوم','95%','تعقيم','—','6/16/2026','سنة','16-06-2027'],
+ ['كلينر دايركت','هيبوكلوريت صوديوم','12%','تعقيم','—','5/18/2026','6 شهور','18-11-2026'],
+ ['مستر كوبر','هيدروكسيد نحاس','77%','فطري','7','3/1/2026','سنتان','01-03-2028'],
+ ['ترولز','كلوروثالونيل','75%','فطري','7','2/1/2026','سنتان','01-02-2028'],
+ ['سافانا','سيبرودينيل + فلوديوكسونيل','62.5%','فطري','3','1/1/2026','سنتان','01-01-2028'],
+ ['دالميلو','دايمثومورف + بيراكلوستروبين','18%','فطري','3','1/1/2025','3 سنوات','01-01-2027'],
+ ['نيترو كوبر','نحاس + ميتالاكسيل','72%','فطري','14','4/1/2026','سنتان','01-04-2028'],
+ ['ازور','أزوكسي ستروبين + ديفينوكونازول','32.5%','فطري','7','2/1/2026','سنتان','01-02-2028'],
+ ['سايد فوب','فلوزيفوب-بي-بيوتيل','15%','فطري','14','3/1/2026','سنتان','01-03-2028'],
+ ['موف اب','سبيروتتراميت','24%','فطري','7','5/1/2026','سنتان','01-05-2028'],
+ ['ريفانول','بروباموكارب + فلووبيكوليد','68.75%','فطري','7','2/1/2026','سنتان','01-02-2028'],
+ ['ازور توب','أزوكسي ستروبين + ديفينوكونازول','32.5%','فطري','7','3/1/2025','سنتان','01-03-2027'],
+ ['يماجرين','هيميكسازول','30%','فطري','14','6/1/2026','سنتان','01-06-2028'],
+ ['كوبركسات','أوكسي كلوريد نحاس','85%','فطري','7','1/1/2026','3 سنوات','01-01-2029'],
+ ['ريفاس','دايمثومورف + مانكوزيب','69%','فطري','14','5/1/2025','3 سنوات','01-11-2026'],
+ ['صن رايز','ديفينوكونازول','25%','فطري','14','4/1/2026','سنتان','01-04-2028'],
+ ['سكوتر','بروباموكارب + سيموكسانيل','60%','فطري','14','3/1/2026','سنتان','01-03-2028'],
+ ['ريزوتوب','فلوديوكسونيل','48%','فطري','7','2/1/2026','سنتان','01-02-2028'],
+ ['رازونيل','بنسيكورون','25%','فطري','14','1/1/2026','سنتان','01-01-2028'],
+ ['مون كات','بينثيوبيراد','20%','فطري','7','5/1/2026','سنتان','01-05-2028'],
+ ['ساندو','مانكوزيب + سيموكسانيل','72%','فطري','14','6/1/2026','سنتان','01-06-2028'],
+ ['كوبر زد','هيدروكسيد نحاس','77%','فطري','7','4/1/2026','سنتان','01-04-2028'],
+ ['نوفيكيور','فوسيتيل ألومنيوم','80%','فطري','14','3/1/2026','3 سنوات','01-03-2029'],
+ ['مارسا','ميثوكسيفينوزيد','24%','فطري','7','2/1/2026','سنتان','01-02-2028'],
+ ['زيت معدني','زيت معدني صيفي','95%','حشري','7','1/1/2025','سنتان','01-01-2027'],
+ ['ابهولد','أبامكتين','1.8%','حشري','7','','','01-01-2027'],
+ ['شينوك','إيميداكلوبريد','35%','حشري','14','3/1/2026','سنتان','01-03-2028'],
+ ['دولف','كلوربيريفوس','48%','حشري','21','2/1/2026','سنتان','01-02-2028'],
+ ['رنر','ميثوكسيفينوزيد','24%','حشري','7','4/1/2026','سنتان','01-04-2028'],
+ ['رادنيت','سبينوساد','48%','حشري','3','5/1/2026','سنتان','01-05-2028'],
+ ['موسبريد','أسيتاميبريد','20%','حشري','7','6/1/2026','سنتان','01-06-2028'],
+ ['موسبي روك','أسيتاميبريد','20%','حشري','7','1/1/2026','سنتان','01-01-2028'],
+ ['ايفكارب','إندوكساكارب','15%','حشري','3','3/1/2026','سنتان','01-03-2028'],
+ ['سلكت سوبر','كليثوديم','12.5%','حشائش','14','2/1/2026','سنتان','01-02-2028'],
+ ['بنداروك','بنديميثالين','33%','حشائش','60','1/1/2026','سنتان','01-01-2028'],
+ ['سينو زد','ميتريبوزين','70%','حشائش','60','','','01-06-2027']
+];
+var herbRef=[
+ ['ميتازاكلور (Metazachlor)','حشائش عريضة الأوراق ورفيعة حولية','قبل إنبات البطاطس والحشائش','60','مرجعي فقط للصادر — لا يُستخدم إلا بموافقة الشركة ومراجعة التسجيل على البطاطس.'],
+ ['بنديميثالين (Pendimethalin)','حشائش رفيعة حولية وبعض العريضة صغيرة البذرة، يمنع إنباتها','بعد الزراعة وقبل إنبات البطاطس والحشائش','60','يحتاج رطوبة سطحية للتفعيل، ولا يقضي على حشائش نابتة كبيرة.'],
+ ['ميتريبوزين (Metribuzin)','حشائش عريضة الأوراق وبعض الرفيعة (النجيلية) الحولية','قبل إنبات البطاطس، أو بعد الإنبات المبكر جدًا حسب الليبل','60','حذر شديد: بعض أصناف البطاطس حساسة له، والتربة الرملية الخفيفة تزود خطر السمية. صنف متحمل وموافقة الشركة فقط.'],
+ ['كليثوديم (Clethodim)','حشائش رفيعة نجيلية قائمة فقط، لا يؤثر عمليًا في العريضة','بعد الإنبات والحشائش النجيلية نشطة النمو','14','انتقائي للنجيلية. لا تخلطه مع مبيدات عريضة أو مغذيات إلا لو الليبل يسمح.'],
+ ['فلوزيفوب-بي-بيوتيل (Fluazifop-P-butyl)','حشائش رفيعة نجيلية حولية ومعمرة صغيرة، لا يؤثر في العريضة','بعد الإنبات وأثناء النمو النشط للحشائش النجيلية','14','نفس مجموعة مقاومة الكليثوديم تقريبًا، فالتبديل بينهما ليس تناوبًا كاملًا ضد المقاومة.']
+];
+var fungiRef=[
+ ['مانكوزيب (Mancozeb)','وقائي ضد الندوة المبكرة والندوة المتأخرة وتبقعات الأوراق','وقائي قبل الإصابة، ويكرر حسب ضغط المرض والجو الرطب','14','تلامسي متعدد المواقع، مفيد في التناوب ضد المقاومة. مقيد/غير معتمد في بعض أسواق التصدير — راجع قائمة دالتكس وبلد الوصول.'],
+ ['كلوروثالونيل (Chlorothalonil)','وقائي ضد الندوة المتأخرة والمبكرة وتبقعات الأوراق','وقائي قبل الإصابة، خاصة مع الندى والرطوبة','7','تلامسي متعدد المواقع. عليه قيود في بعض الأسواق، فلا يستخدم للصادر إلا لو مسموح صراحة.'],
+ ['أوكسي كلوريد النحاس (Copper oxychloride)','وقائي ضد الندوة المتأخرة والمبكرة، ويساعد ضد بعض الأمراض البكتيرية على السطح','وقائي مبكر وقبل انتشار الإصابة','7','وقائي فقط ولا يعالج إصابة داخلية منتشرة. الحذر من السمية الورقية مع الحرارة العالية أو الخلطات الحامضية/القلوية.'],
+ ['أزوكسي ستروبين + ديفينوكونازول (Azoxystrobin + Difenoconazole)','الندوة المبكرة أساسًا وتبقعات الأوراق الفطرية','وقائي/بداية الندوة المبكرة على الأوراق القديمة','7','مجموعتان عاليتا/متوسطتا خطر المقاومة: لا تكرر منفردًا وناوب مع مجموعات مختلفة حسب الليبل.'],
+ ['دايمثومورف + مانكوزيب (Dimethomorph + Mancozeb)','الندوة المتأخرة: حماية ووقف تقدم الإصابة المبكرة','وقائي/علاجي مبكر مع جو مناسب للندوة','14','نوّع مجموعة الفعل ولا تكرر نفس المجموعة طوال الموسم. راجع قيد المانكوزيب تصديريًا.'],
+ ['بروباموكارب + فلووبيكوليد (Propamocarb + Fluopicolide)','الندوة المتأخرة: وقائي وعلاجي مبكر','قبل/عند بداية الإصابة ومع فترات الندى والبرودة الرطبة','7','خيار تناوب مهم ضد المقاومة. التزم بعدد الرشات والفاصل على الليبل.'],
+ ['سيموكسانيل + مانكوزيب (Cymoxanil + Mancozeb)','الندوة المتأخرة: علاجي مبكر قصير الأثر + حماية تلامسية','فور الاشتباه/بداية الإصابة، ثم متابعة برشة حماية','14','السيموكسانيل سريع لكنه قصير البقاء، فيحتاج توقيتًا دقيقًا وتناوبًا. راجع قيد المانكوزيب تصديريًا.'],
+ ['ميتالاكسيل / ميفينوكسام (Metalaxyl / Mefenoxam)','الندوة المتأخرة والبيتيوم: وقائي وعلاجي مبكر','عند توقع/بداية الندوة المتأخرة، لا ينتظر انتشارها الكامل','14','خطر مقاومة عالٍ: عدد مرات محدود وتناوب صارم مع مجموعات مختلفة.'],
+ ['بينثيوبيراد (Penthiopyrad)','الريزوكتونيا (القشرة السوداء) والندوة المبكرة','حسب المستحضر: معاملة/رش مبكر وقائي','7','التزم بصورة المستحضر والليبل، وناوب مجموعة الفعل ضد المقاومة.'],
+ ['بنسيكورون (Pencycuron)','الريزوكتونيا في معاملة درنات التقاوي','معاملة درنات التقاوي قبل/عند الزراعة','14','معاملة تقاوي أساسًا؛ التقاوي السليمة والدورة الزراعية أساس ولا تعوض تقاوي مصابة بشدة.'],
+ ['فلوديوكسونيل (Fludioxonil)','الريزوكتونيا/القشرة السوداء وبعض أعفان التقاوي','معاملة درنات التقاوي قبل/عند الزراعة فقط','7','ليس رشًا ورقيًا إلا لو الليبل يقول غير ذلك.']
+];
+var insectRef=[
+ ['إيميداكلوبريد (Imidacloprid)','المنّ والذبابة البيضاء والتربس وبعض الخنافس، حسب التسجيل','عند ظهور الآفة/بداية الإصابة، وتجنب التزهير','14','نيونيكوتينويد: خطر على النحل ومقيد تصديريًا في بعض الأسواق، ومقاومة المنّ والذبابة له شائعة.'],
+ ['أسيتاميبريد (Acetamiprid)','المنّ أساسًا وبعض الذبابة البيضاء','عند بداية مستعمرات المنّ','7','نيونيكوتينويد أيضًا، فراجع النحل والمقاومة وقائمة التصدير. راقب الأعداء الطبيعية قبل الرش.'],
+ ['سبيروتتراميت (Spirotetramat)','المنّ والذبابة البيضاء والتربس','بداية الإصابة الثاقبة الماصة','7','جهازي ويحتاج وقتًا لظهور الأثر؛ نوّع مجموعة الفعل عند التكرار.'],
+ ['أبامكتين (Abamectin)','الأكاروس/العنكبوت الأحمر والتربس وصانعات الأنفاق','بداية الإصابة مع تغطية السطح السفلي للأوراق','7','يتحلل بالضوء سريعًا، فالتغطية والتوقيت مهمان. نوّع ضد مقاومة الأكاروس، واحذر النحل.'],
+ ['سبينوساد (Spinosad)','التربس ويرقات الديدان الصغيرة وفراشة درنات البطاطس عند التعرض لها','اليرقات/التربس في طور مبكر وقبل دخول اليرقة النسيج','3','يحتاج تغطية جيدة وتوقيتًا مبكرًا. سام للنحل وقت الرش، فيرش بعيدًا عن نشاطه والتزهير.'],
+ ['إندوكساكارب (Indoxacarb)','دودة ورق القطن والديدان القارضة للأوراق','اليرقات صغيرة قبل تعمقها/كبرها','3','يعمل بالابتلاع أساسًا ويحتاج تغطية. نوّع مجموعة الفعل ولا تكرر على أجيال متتالية.'],
+ ['ميثوكسيفينوزيد (Methoxyfenozide)','يرقات الديدان القارضة للأوراق','اليرقات صغيرة ومكشوفة على العرش','7','منظم نمو حشري متخصص للديدان؛ التوقيت المبكر والتغطية أساسيان.'],
+ ['كلوربيريفوس (Chlorpyrifos)','آفات قارضة وثاقبة متعددة حسب التسجيل','عند الحاجة وبعد الفحص فقط','21','قيود تصدير صارمة ومحظور/مقيد في أسواق كثيرة — لا يستخدم للصادر إلا بموافقة صريحة ومراجعة MRL بلد الوصول.'],
+ ['زيت معدني صيفي (Mineral oil)','المنّ والذبابة البيضاء والأكاروس بالتغطية والخنق','بداية الإصابة مع تغطية كاملة','7','احذر السمية الورقية مع الحرارة العالية والخلط مع الكبريت/النحاس؛ التزم بفاصل الليبل.'],
+ ['بيريميفوس-ميثيل (Pirimiphos-methyl)','آفات حشرية متعددة حسب التسجيل','عند تجاوز حد المكافحة بعد الفحص','14','راجع التسجيل على البطاطس وقائمة التصدير وحدود MRL قبل أي استخدام.'],
+ ['دلتامثرين (Deltamethrin)','ديدان الأوراق وبعض الخنافس، ويساعد على العناكب عرضيًا','اليرقات صغيرة ومكشوفة على العرش','7','بيرثرويد واسع الطيف: يقتل الأعداء الطبيعية وقد يفجر المنّ/الأكاروس بعده، وسام للنحل. عند الحاجة فقط.']
+];
+
+function renderPest(){
+ var tabs=[['store','مخزن المزرعة'],['herb','حشائش'],['fungi','فطرية'],['insect','حشرية'],['notes','ملاحظات ومصادر']],h='';
+ tabs.forEach(function(t){h+='<button class="'+(pestTab===t[0]?'on':'')+'" onclick="pestTab=\''+t[0]+'\';renderPest()">'+t[1]+'</button>'});
+ document.getElementById('tabs-pest').innerHTML=h;
+ var fEl=document.getElementById('tabs-store-filter');
+ if(pestTab==='store'){
+  fEl.innerHTML=['الكل','تعقيم','فطري','حشري','حشائش'].map(function(f){
+   return '<button class="'+(storeFilter===f?'on':'')+'" onclick="storeFilter=\''+f+'\';renderPest()">'+f+'</button>'}).join('');
+ }else fEl.innerHTML='';
+ var q=(document.getElementById('pest-search').value||'').trim().toLowerCase();
+ var body=document.getElementById('pest-body');
+ function match(s){return !q||s.toLowerCase().indexOf(q)>-1}
+ if(pestTab==='store'){
+  var list=pestStore.filter(function(p){return (storeFilter==='الكل'||p[3]===storeFilter)&&match(p[0]+' '+p[1])});
+  body.innerHTML=(list.length?'<div class="grid">'+list.map(function(p){
+   return '<div class="card item"><h3>'+p[0]+' '+statusBadge(p[7])+'</h3>'
+    +row('المادة الفعالة',p[1])+row('التركيز','<span dir="ltr">'+p[2]+'</span>')
+    +row('النوع','<span class="tag">'+p[3]+'</span>')
+    +row('PHI',p[4]==='—'?'—':'<span class="phi">'+p[4]+' يوم</span>')
+    +row('تاريخ الإنتاج',p[5]?'<span dir="ltr">'+p[5]+'</span>':'—')
+    +row('المدة',p[6]||'—')
+    +row('تاريخ الانتهاء','<span dir="ltr">'+p[7]+'</span>')
+    +row('الحالة',daysLeft(p[7]))+'</div>'}).join('')+'</div>'
+   :'<div class="card empty">مفيش نتائج</div>');
+ }else if(pestTab==='notes'){
+  body.innerHTML='<div class="card item"><h3>ملاحظات ومصادر — مبيدات ورش البطاطس</h3>'
+   +phiWarn()
+   +'<ul class="tight">'
+   +'<li>المادة الفعالة وحدها لا تكفي: التركيز وصورة المستحضر والجرعة وعدد الرشات والفاصل بينها تختلف من منتج لآخر، وكلها من الليبل.</li>'
+   +'<li>التدوير ضد المقاومة يكون بتغيير مجموعة الفعل FRAC/IRAC، وليس بتغيير الاسم التجاري أو التبديل داخل نفس المجموعة.</li>'
+   +'<li>الندوات: الرش الوقائي قبل الإصابة ومع الندى والرطوبة أهم من العلاج بعد الانتشار؛ غطِّ السطح السفلي للأوراق كويس.</li>'
+   +'<li>راجع pH محلول الرش وترتيب الخلط، ولا تخلط إلا بليبل واضح واختبار خلط صغير.</li>'
+   +'<li>وقاية: ملابس وقفازات وكمامة ونظارة أثناء التحضير والرش، والتزم بفترة إعادة الدخول REI من الليبل قبل دخول العمال.</li>'
+   +'<li>لا ترش حشريًا إلا بعد فحص وتجاوز حد يستحق المكافحة، واحمِ النحل والأعداء الطبيعية، وتجنب الرش وقت التزهير ونشاط النحل.</li>'
+   +'<li>للتصدير: راجع حدود متبقيات المبيدات MRL وقائمة المواد المسموحة لبلد الوصول قبل الرش، خصوصًا المانكوزيب والكلوروثالونيل والنيونيكوتينويدات والكلوربيريفوس.</li>'
+   +'<li>مبيدات الحشائش مرجعية فقط: بطاطس الصادر لا يُرش فيها حشائش إلا بموافقة الشركة ومراجعة حساسية الصنف.</li>'
+   +'<li>سجل كل رشة: التاريخ، البيفوت، الصنف، المادة الفعالة والمنتج، الجرعة، وPHI النهائي، وتاريخ أول حصاد مسموح.</li>'
+   +'<li>المصادر للمراجعة (ليست بديلًا عن الليبل): ملصق المنتج المسجل في مصر، قائمة دالتكس المعتمدة، متطلبات بلد التصدير، لجنة مبيدات الآفات الزراعية، وحدود MRL لبلد الوصول.</li>'
+   +'</ul></div>';
+ }else{
+  var data=pestTab==='herb'?herbRef:(pestTab==='fungi'?fungiRef:insectRef);
+  var list2=data.filter(function(p){return match(p[0]+' '+p[1])});
+  var warn=pestTab==='herb'?'<div class="warn">تنبيه خاص: بطاطس الصادر لا يُرش فيها حشائش، فالقسم ده مرجعي فقط ولا يُستخدم إلا بموافقة الشركة.</div>':'';
+  body.innerHTML=warn+phiWarn()+(list2.length?'<div class="grid">'+list2.map(function(p){
+   return '<div class="card item"><h3>'+p[0]+'</h3>'
+    +row('الغرض من الرش',p[1])+row('توقيت الرش',p[2])
+    +row('PHI','<span class="phi">'+p[3]+' يوم</span>')+row('ملاحظات',p[4])+'</div>'}).join('')+'</div>'
+   :'<div class="card empty">مفيش نتائج</div>');
+ }
+}
+
+renderGerm('com');renderGerm('seed');renderArea();renderFert();renderPest();
+</script>
+</body>
+</html>
